@@ -1,0 +1,23 @@
+image:
+  repository: REPLACE_ECR_URL/django-app
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+env:
+  DJANGO_SETTINGS_MODULE: app.settings
+  DB_HOST: ""
+  DB_PORT: "5432"
+  DB_NAME: "appdb"
+  DB_USER: "appuser"
+  DB_PASSWORD: "ChangeMe123!"
+
+replicaCount: 2
+service:
+  type: ClusterIP
+  port: 8000
+resources: {}
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70

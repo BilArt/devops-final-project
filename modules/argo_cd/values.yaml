@@ -1,0 +1,4 @@
+# Можно кастомизировать (SSO и т.п.)
+server:
+  service:
+    type: ClusterIP

@@ -1,4 +1,30 @@
 controller:
-  adminUser: admin
-  adminPassword: "ChangeMe-Strong!"
-  serviceType: ClusterIP
+  admin:
+    username: admin
+    password: "ChangeMe-Strong!"
+  service:
+    type: ClusterIP
+  installPlugins:
+    - kubernetes
+    - workflow-aggregator
+    - git
+    - configuration-as-code
+
+  serviceAccount:
+    create: true
+    name: jenkins
+    annotations:
+      eks.amazonaws.com/role-arn: ${var.irsa_role_arn}
+
+  containerEnv:
+    - name: AWS_REGION
+      value: eu-north-1
+    - name: AWS_DEFAULT_REGION
+      value: eu-north-1
+
+persistence:
+   enabled: true
+   size: 8Gi
+   accessMode: ReadWriteOnce
+   storageClassName: gp3
+   storageClass: gp3

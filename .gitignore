@@ -1,0 +1,31 @@
+# --- Terraform ---
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+crash.log
+*.tfvars
+*.auto.tfvars
+!.terraform.lock.hcl   # lock-файл коммитим
+
+# --- Kubernetes/Helm (примерно) ---
+*.kubeconfig
+*.crt
+*.key
+secrets/*.yaml
+charts/**/charts/
+charts/**/tmp/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+
+# --- Node (если вдруг) ---
+node_modules/
+
+# --- macOS/IDE ---
+.DS_Store
+.vscode/
+.idea/

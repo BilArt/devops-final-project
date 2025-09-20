@@ -2,13 +2,13 @@
 #  VPC / ECR / EKS  #
 ######################
 module "vpc" {
-  source           = "./modules/vpc"
-  name             = var.project_name
-  cidr             = var.vpc_cidr
-  azs              = var.azs
-  public_subnets   = var.public_subnets
-  private_subnets  = var.private_subnets
-  tags             = { Project = var.project_name }
+  source          = "./modules/vpc"
+  name            = var.project_name
+  cidr            = var.vpc_cidr
+  azs             = var.azs
+  public_subnets  = var.public_subnets
+  private_subnets = var.private_subnets
+  tags            = { Project = var.project_name }
 }
 
 module "ecr" {
@@ -18,12 +18,12 @@ module "ecr" {
 }
 
 module "eks" {
-  source                 = "./modules/eks"
-  project_name           = var.project_name
-  vpc_id                 = module.vpc.vpc_id
-  private_subnet_ids     = module.vpc.private_subnet_ids
-  region                 = var.aws_region
-  tags                   = { Project = var.project_name }
+  source             = "./modules/eks"
+  project_name       = var.project_name
+  vpc_id             = module.vpc.vpc_id
+  private_subnet_ids = module.vpc.private_subnet_ids
+  region             = var.aws_region
+  tags               = { Project = var.project_name }
 }
 
 ################
@@ -47,12 +47,14 @@ module "rds" {
 # Jenkins / Argo / Monitor #
 ############################
 module "jenkins" {
-  source    = "./modules/jenkins"
-  namespace = "jenkins"
-  tags      = { Project = var.project_name }
+  source        = "./modules/jenkins"
+  namespace     = "jenkins"
+  irsa_role_arn = aws_iam_role.jenkins_irsa.arn
+  aws_region    = var.aws_region
+  tags          = { Project = var.project_name }
 }
 
-module "argo" {
+module "argo_cd" {
   source    = "./modules/argo_cd"
   namespace = "argocd"
   tags      = { Project = var.project_name }

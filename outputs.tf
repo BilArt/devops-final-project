@@ -7,3 +7,8 @@ output "vpc_id" {
 output "eks_cluster_name" {
   value = module.eks.cluster_name
 }
+
+# RDS endpoint из модуля rds
+output "rds_endpoint" {
+  value = module.rds.rds_endpoint
+}

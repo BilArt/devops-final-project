@@ -9,6 +9,6 @@ resource "helm_release" "kps" {
   namespace  = var.namespace
   version    = "66.2.2" # пример
 
-  values = [file("${path.module}/values.yaml")]
+  values     = [file("${path.module}/values.yaml")]
   depends_on = [kubernetes_namespace.ns]
 }

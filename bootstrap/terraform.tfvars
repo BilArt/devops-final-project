@@ -1,3 +1,3 @@
-aws_region   = ""
-aws_profile  = ""
-project_name = ""
+aws_region   = "eu-north-1"
+aws_profile  = "default" # если пользуешься профилем default
+project_name = "devops-final-project"
